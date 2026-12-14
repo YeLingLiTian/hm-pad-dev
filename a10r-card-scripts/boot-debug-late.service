@@ -1,0 +1,12 @@
+[Unit]
+Description=A10R boot debug dump (late)
+DefaultDependencies=no
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'echo "=== reached multi-user ===" > /var/log/boot-debug-late.log; date >> /var/log/boot-debug-late.log; dmesg >> /var/log/boot-debug-late.log 2>&1; sync'
+
+[Install]
+WantedBy=multi-user.target

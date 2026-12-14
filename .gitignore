@@ -1,0 +1,26 @@
+# 构建产物
+build/
+.idea/
+.hvigor/
+oh_modules/
+node_modules/
+.preview/
+.test/
+.idea.bak-*/
+
+# 本地配置（含机器相关路径）
+local.properties
+
+# 敏感/大文件（镜像、固件、备份、工具）
+*.img
+*.bin
+*.deb
+*.zip
+backup-*/
+images/
+chunks/
+platform-tools/
+
+# 系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+[Unit]
+Description=A10R boot debug dump (early)
+DefaultDependencies=no
+Requires=local-fs.target
+After=local-fs.target
+Before=sysinit.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'dmesg > /var/log/boot-debug-early.log 2>&1; echo "=== drm ===" >> /var/log/boot-debug-early.log; for d in /sys/class/drm/*/status; do echo "$d: $(cat $d)" >> /var/log/boot-debug-early.log; done; echo "=== fb ===" >> /var/log/boot-debug-early.log; cat /proc/fb >> /var/log/boot-debug-early.log 2>&1; echo "=== backlight ===" >> /var/log/boot-debug-early.log; ls /sys/class/backlight >> /var/log/boot-debug-early.log 2>&1; sync'
+
+[Install]
+WantedBy=sysinit.target
